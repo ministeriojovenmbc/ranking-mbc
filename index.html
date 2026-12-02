@@ -240,6 +240,19 @@ button{cursor:pointer}
 .glist span{grid-column:1;font-size:.76rem;color:var(--muted)}
 .gmv{grid-column:2;grid-row:1/span 2;font-style:normal}
 .gmv .mv svg{height:22px}
+/* Aviso de felicitación y premiación */
+.felicita{margin-top:28px;display:flex;gap:20px;align-items:flex-start;background:radial-gradient(ellipse 80% 140% at 85% 120%,rgba(242,201,76,.25),transparent 65%),#000;color:var(--night-ink,#F5F5F7);border:1px solid rgba(242,201,76,.45);border-radius:24px;padding:24px 26px;box-shadow:0 24px 60px -30px rgba(200,150,30,.7)}
+.fel-ico{font-size:2.6rem;line-height:1;filter:drop-shadow(0 6px 14px rgba(242,201,76,.5))}
+.fel-tx{display:grid;gap:10px;min-width:0}
+.felicita h3{font-family:var(--f-head);font-weight:900;font-size:1.6rem;letter-spacing:-.02em;line-height:1.1;margin:0}
+.felicita h3 em{font-style:normal;display:block;background:linear-gradient(100deg,#F7D774 0%,#E2A92B 45%,#FFF1C2 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.felicita p{margin:0;color:#C9C9CF;line-height:1.45}.felicita p b{color:#fff}
+.fel-dato{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.fel-dato li{background:rgba(242,201,76,.12);border:1px solid rgba(242,201,76,.4);border-radius:14px;padding:8px 14px;display:grid;gap:2px}
+.fel-dato span{font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-hi)}
+.fel-dato b{font-family:var(--f-head);font-weight:800;font-size:1rem;color:#fff}
+.felicita+.top-note{margin-top:16px}
+@media (max-width:600px){.felicita{padding:18px;gap:14px;border-radius:20px}.fel-ico{font-size:2rem}.felicita h3{font-size:1.25rem}}
 /* Los 10 primeros lugares, brillando */
 .top-note{margin-top:28px}
 .shine-list{margin-top:14px;box-shadow:0 0 0 1px var(--gold-line),0 24px 60px -34px rgba(200,150,30,.75)}
@@ -771,7 +784,12 @@ function render(){
   if(!top.length){$("top").innerHTML='<div class="empty">Aún no hay clubes de '+esc(AREAS[S.area])+' en el ranking.</div>'}
   else{
     const max=top[0].puntos||1;
-    let h='<div class="rank-note top-note" role="note"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v6M12 7.5v.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>'+
+    /* Aviso de premiación (se oculta solo un día después de la ceremonia del sábado 5 de diciembre) */
+    let h=Date.now()<Date.parse("2026-12-06T15:30:00-04:00")?'<div class="felicita" role="note"><div class="fel-ico" aria-hidden="true">🏆</div><div class="fel-tx">'+
+      '<h3>¡Felicidades! <em>Sabíamos que lo lograrían</em></h3>'+
+      '<p>Todos los clubes mencionados en esta lista, con sus <b>directivas y consejeros</b>, deben estar presentes para recibir sus distinciones:</p>'+
+      '<ul class="fel-dato"><li><span>Cuándo</span><b>Sábado 5 de diciembre · 15:30</b></li><li><span>Dónde</span><b>Capilla de la UAB</b></li></ul></div></div>':'';
+    h+='<div class="rank-note top-note" role="note"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v6M12 7.5v.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>'+
       '<p><b>Nota:</b> en caso de empate en la puntuación, se ubica primero <b>el club que subió primero sus informes</b> al sistema.</p></div>';
     h+='<div class="list top10 shine-list"><div class="top10-head"><span>Los '+N+' primeros lugares</span><span>Puntos</span></div>'+top.map((c,i)=>row(c,i+1,max)).join("")+'</div>';
     $("top").innerHTML=h;
