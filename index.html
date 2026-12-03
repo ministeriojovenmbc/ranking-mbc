@@ -118,6 +118,10 @@ button{cursor:pointer}
 .ev-date span+span{font-weight:500;font-size:.78rem;margin-top:1px;padding-bottom:7px}
 .ev-date i{font-style:normal;display:block;width:100%;background:#2A2A2E;color:#fff;font-size:.55rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 4px;text-align:center}
 .ev-meta{font-size:.82rem;color:var(--night-muted);text-align:center}
+.ev-vote{justify-self:center;display:inline-flex;align-items:center;gap:8px;padding:11px 22px;border-radius:999px;background:linear-gradient(90deg,#C79B45,#F3D98A 55%,#FFFAF0);color:#1C160C;font-weight:800;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;white-space:nowrap;max-width:100%;box-shadow:0 8px 22px -8px rgba(199,155,69,.7);transition:transform .15s,box-shadow .2s}
+.ev-vote:hover{transform:translateY(-1px);box-shadow:0 12px 26px -8px rgba(199,155,69,.85)}
+.ev-vote:focus-visible{outline:2px solid #F3D98A;outline-offset:3px}
+@media (max-width:560px){.ev-vote{font-size:.72rem;letter-spacing:.06em;padding:10px 16px}}
 @media (max-width:640px){
   .ev-row{display:grid;grid-auto-flow:column;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-inline:-14px;padding-inline:14px;padding-bottom:6px;scrollbar-width:none}
   .ev-row::-webkit-scrollbar{display:none}
@@ -607,6 +611,7 @@ td.n{width:120px} td.n input{padding:6px 9px;text-align:right;font-variant-numer
           <div class="ev-foot"><h3>Cena de Gala</h3><div class="ev-mini" aria-label="Cuenta regresiva"><span>Empieza en:</span><b>--</b></div></div>
         </div>
         <p class="ev-meta">6 de diciembre · 10:00 a. m. · El Jardín de las Victorias</p>
+        <a class="ev-vote" href="premios/">★ Votar · Premios Novatos</a>
       </article>
       <article class="ev" data-fecha="2027-01-06T18:00:00-03:00">
         <div class="ev-pic">
